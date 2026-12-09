@@ -1,0 +1,439 @@
+what is procedural programming language ?
+---------------------------------------------
+we organize our program mainly around functions and step-by-step instructions.
+->Good for small scripts and straightforward tasks
+ex:- Student management using PP
+##############################################################
+student1_name = "Ravi"              //variable 1----| each new user create 
+student1_marks = 90                 // variable 2---| a new variable
+
+student2_name = "Kiran"             //variable 3
+student2_marks = 85                 //variable 4
+
+def display_student(name, marks):   // function1
+    print("Name:", name)
+    print("Marks:", marks)              // variables and functions often separately
+
+def check_result(marks):            //function2
+    if marks >= 35:
+        print("Pass")
+    else:
+        print("Fail")
+
+display_student(student1_name, student1_marks)
+check_result(student1_marks)
+
+######################################################################
+
+This code working perfectly but one thing if I add more feature. it is 
+working. 
+yes, It working but the code understanding complex. 
+
+just imagine your application grows:
+- 1,000 students
+- 100 teachers
+- 50 courses
+- Student attendance
+- Fee payments
+- Examination results
+You need many variables and functions. 
+As the application grows, keeping related information organized becomes harder.
+
+-----------------------------------------------------------
+-----------------------------------------------------------
+    Note: Now solve the same problem using OOPs           ||  
+-----------------------------------------------------------
+-----------------------------------------------------------
+##########################################################################
+
+object oriented programming language(OOPs):
+---------------------------------------------------
+->Organizes code around classes and objects
+->Related data and methods are grouped together
+->Useful for larger applications with many related entities
+
+
+
+
+class Student:                  // student is class name
+
+    def __init__(self, name, marks):     // self refers to the current object of a class.   
+        self.name = name                //it is a object instance
+        self.marks = marks
+
+    def display(self):                  // self ->s1, s2(two person)
+        print("Name:", self.name)
+        print("Marks:", self.marks)
+                                        // combined the both variable and function in 
+    def check_result(self):             // single place.
+        if self.marks >= 35:
+            print("Pass")
+        else:                           //display & check 
+            print("Fail")
+
+
+s1 = Student("Ravi", 90)
+s2 = Student("Kiran", 85)
+
+s1.display()
+s1.check_result()
+
+s2.display()
+s2.check_result()
+
+
+
+explanation:
+
+When you create an object:
+s1 = Student("Ravi", 21)
+Python automatically passes that object as the first argument to the instance method.
+
+Student.__init__(s1, "Ravi", 21)
+
+self.name = name means store the name in the current object's variable.
+self.age = age means store the age in the current object's variable.
+For s1, self refers to s1.
+For s2, self refers to s2.
+
+
+######################################################################
+______________________________________________________________________
+
+
+Why do we use OOP?
+--------------------------------------
+1. Code organization – keep related data and functions together.
+2. Reusability – reuse classes to create multiple objects.
+3. Maintainability – make changes to a class without duplicating code everywhere.
+4. Scalability – structure larger applications more easily.
+5. Data control – manage access to an object's data.
+
+______________________________________________________________________
+                                                                      |  
+-Why OOP?                                                             |      
+To organize, reuse and maintain code in larger applications.          |  
+                                                                      |  
+-Class                                                                |  
+A blueprint used to create objects.
+
+
+-Object
+An instance of a class containing its own data.
+
+
+-Four pillars                                                         |  
+1. Encapsulation – Group and control data.                            |  
+2. Inheritance – Reuse features.                                      |  
+3. Polymorphism – Same interface, different behaviour.                |  
+4. Abstraction – Hide implementation details.                         |  
+                                                                      |                  
+                                                                      |              
+                                                                      |  
+______________________________________________________________________|
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+---------------------------------------------------------------------------
+class:
+---------------------------------
+-It is blueprint, it contain attributes and methods 
+    attributes -- variables
+    methods -- functions
+
+
+ex: 
+BankAccount class:
+Attributes: account number, account holder, balance.
+Methods: deposit(), withdraw(), check_balance().
+
+Patient class:
+Attributes: patient name, patient ID, age.
+Methods: book_appointment(), view_report().
+
+Product class:
+Attributes: product name, price, quantity.
+Methods: update_price(), update_stock(), display_product().
+
+Movie class:
+Attributes: movie name, rating, release year.
+Methods: display_details(), update_rating().
+
+
+object:
+--------------------------
+An object is an instance of a class.
+
+(instance - example/ sample)
+
+A class defines a structure, and 
+an object is an actual individual created using that structure.
+
+
+
+
+--------------------------------------------------------------------
+
+class Student:
+    college = "ABC College"           //college is class variable
+
+    def __init__(self, name):          // name is instance variable
+        self.name = name
+
+s1 = Student("Ravi")
+s2 = Student("Kiran")
+
+print(s1.name)
+print(s2.name)
+
+print(s1.college)           // college have same both of students or all students 
+                                and name are different each students
+print(s2.college)
+
+--------------------------------------------------------------------
+
+Different Variables: 
+----------------------------------------
+1) Instance variables:
+Instance variables belong to individual objects.
+Each object can have its own values.
+
+Real-world example:
+Imagine a college with 100 students. 
+Every student has a different name, roll number and marks. 
+These are suitable instance variables.
+
+
+2)Class variables:
+Class variables are shared by all objects of a class
+
+Real-world example: 
+All students belong to the same college, but each student has a different name.
+
+
+
+
+different type of methods:
+------------------------------
+
+1)Instance methods:
+
+-Work with individual object data.
+-Take 'self' as the first parameter.
+-Can access instance and class variables.
+
+class Student:
+    def __init__(self, name):
+        self.name = name
+
+    def display(self):                  //display() is an instance method.
+        print("Student:", self.name)
+
+s1 = Student("Ravi")
+s1.display()
+
+
+
+2)Class methods:
+
+- Work with class-level data.
+- Use @classmethod.
+- Take cls as the first parameter.
+- cls refers to the class itself.
+
+
+class Student:
+    college = "ABC College"
+
+    @classmethod
+    def change_college(cls, new_college):
+        cls.college = new_college
+
+Student.change_college("XYZ College")
+
+print(Student.college)
+
+
+
+3)Static methods:
+
+- Do not require self or cls.
+- Use @staticmethod.
+- Perform a related task without needing object or class data.
+
+class Calculator:
+
+    @staticmethod
+    def add(a, b):
+        return a + b
+
+print(Calculator.add(10, 20))
+
+
+
+------------------------------------------------------
+
+Variables in a class:
+
+1. Instance variable
+Separate data for each object.
+Example: self.name
+
+2. Class variable
+Shared data for objects.
+Example: college
+
+
+Methods in a class:
+
+1. Instance method
+Uses self.
+Example: display(self)
+
+2. Class method
+Uses cls and @classmethod.
+Example: change_college(cls)
+
+3. Static method
+Does not require self or cls.
+Example: add(a, b)
+
+
+---------------_______________four pillars__________---------------
+
+-Four pillars :
+
+1. Encapsulation:
+    Binding / wraped data and methods together. To controlling access to the data.
+    protected the data.
+    ex: instagram- we cannot see private account profile.
+    But they have only give access to view untill we are not seeing.
+
+
+2. Inheritance :
+    To extract the properities from parent to child class. 
+    ex: version control (all application update version)-instagram add feature, 
+    not delete old version. Update instagram 
+
+
+3. Polymorphism – (Same interface, different behaviour.)   
+    The same method name can perform different operations depending on which object calls
+    ex: youTube have premuimum account and normal account. 
+    both same video, same layout but premium account no advertiment to compare normal you tube account
+
+4. Abstraction – (Hide implementation details).
+    Hiding implementation details and exposing essential operations
+    ex: save file-internally big happen , copy & paste
+
+
+
+---------------------------------------------------------------------
+#####################################################################
+##                          PP vs OOPs                             ## 
+#####################################################################
+---------------------------------------------------------------------
+
+
+PP: 
+Organizes a program mainly around functions and step-by-step instructions.
+
+OOP: 
+Organizes a program around classes and objects that combine related data and methods.
+
+
+
+1. Real-time example: Banking application
+Imagine you are developing a banking application with these features:
+- Create an account.
+- Deposit money.
+- Withdraw money.
+- Check balance.
+- Display customer details.
+
+
+
+ex:
+
+A. Using Procedural Programming (PP)
+In PP, we generally keep data and functions separate.
+----------------------------------------------------------------
+# Customer data
+name = "Ravi"
+balance = 5000
+
+# Functions
+def deposit(amount):
+    global balance
+    balance += amount
+
+def withdraw(amount):
+    global balance
+    if amount <= balance:
+        balance -= amount
+    else:
+        print("Insufficient balance")
+
+def check_balance():
+    print("Balance:", balance)
+
+
+deposit(2000)
+withdraw(1000)
+check_balance()
+
+
+Here:
+- name and balance are separate variables.
+- deposit(), withdraw() and check_balance() are separate functions.
+- Functions operate on the shared data.
+This approach can work well for a small program.
+
+--------------------------------------------------------------
+--------------------------------------------------------------
+
+B. Using Object-Oriented Programming (OOP)
+In OOP, we group related data and functions inside a class.
+-------------------------------------------------------------------------
+
+class BankAccount:
+
+    def __init__(self, name, balance):
+        self.name = name
+        self.balance = balance
+
+    def deposit(self, amount):
+        self.balance += amount
+
+    def withdraw(self, amount):
+        if amount <= self.balance:
+            self.balance -= amount
+        else:
+            print("Insufficient balance")
+
+    def check_balance(self):
+        print("Balance:", self.balance)
+
+
+account1 = BankAccount("Ravi", 5000)
+account2 = BankAccount("Kiran", 10000)
+
+account1.deposit(2000)
+account1.withdraw(1000)
+
+account1.check_balance()
+account2.check_balance()
+
+
+
+
+Notice something important:
+- account1 has its own balance.
+- account2 has its own balance.
+- Both objects use the same BankAccount class.
+- Their data is maintained separately.
+This is one of the main benefits of OOP.
+
+
+---------------------------------------------------------
+
+
+
