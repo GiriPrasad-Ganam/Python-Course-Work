@@ -1,0 +1,141 @@
+Polymorphism:
+---------------------------------- 
+means one name, multiple forms.
+Poly = Many
+Morphism = Forms
+
+In Python, polymorphism allows the same method name 
+or interface to perform different actions depending on the object using it.
+
+
+Real-time example: Payment application
+-----------------------------------------------------------------
+Imagine you are using an online shopping application.
+
+You can make payments using:
+- UPI
+- Credit Card
+- Cash on Delivery
+The payment action is the same, but the process is different.
+
+class UPI:
+    def pay(self):
+        print("Payment through UPI")
+
+
+class CreditCard:
+    def pay(self):
+        print("Payment through Credit Card")
+
+
+class Cash:
+    def pay(self):
+        print("Payment through Cash")
+
+
+upi = UPI()
+card = CreditCard()
+cash = Cash()
+
+upi.pay()
+card.pay()
+cash.pay()
+
+
+1)Method overriding:
+---------------------------------------
+It is child class provides its own implemention of a method 
+already define in the parent class.
+
+ex: hotstar vs premium hotstar.
+
+ex: class Animal:
+
+    def sound(self):
+        print("Animal makes sound")
+
+
+class Dog(Animal):
+
+    def sound(self):
+        print("Dog barks")
+
+
+class Cat(Animal):
+
+    def sound(self):
+        print("Cat meows")
+
+
+dog = Dog()
+cat = Cat()
+
+dog.sound()
+cat.sound()
+
+------------------------------------------------------------------(1)
+
+
+
+2. Method overloading :
+---------------------------------------------
+Method overloading means using the same method name 
+with different numbers or types of arguments.
+------
+note: 
+------
+Python does not support traditional method overloading like Java.
+If you define the same method multiple times in a class, 
+the last definition replaces the earlier one.
+
+
+Real-time example: 
+Shopping bill calculation
+
+class Shopping:
+
+    def total(self, price, quantity=1):
+        print("Total:", price * quantity)
+
+
+shop = Shopping()
+
+shop.total(100)
+shop.total(100, 5)
+
+--------------------------------------------------------------(2)
+
+3. Operator overloading :(Same operator performs different operations)
+--------------------------------
+
+Operator overloading means using the same operator 
+for different types of operations.
+
+ex:-
+print(10 + 20)              // 30
+print("Hello " + "World")   // Helloworld
+print([10, 20] + [30, 40])  // [10, 20, 30, 40]
+
+note: 
+-----
+We can also overload operators in our own classes 
+using special methods such as __add__().
+
+
+Special         method	Operator	Purpose
+-------------------------------------------------------
+__add__()	    +	                Addition
+__sub__()	    -	                Subtraction
+__mul__()	    *	                Multiplication
+__truediv__()	/	                Division
+__eq__()	    ==	                Equality comparison
+__lt__()	    <	                Less than
+__gt__()	    >	                Greater than
+
+
+
+
+
+
+
+

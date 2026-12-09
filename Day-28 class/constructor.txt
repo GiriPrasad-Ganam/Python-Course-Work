@@ -1,0 +1,21 @@
+A constructor is a special method that Python automatically calls when an object is created.
+
+In Python, we commonly use the __init__() method to initialize an object's data.
+
+
+class Student:
+
+    def __init__(self):
+        print("Student object created")
+
+
+s1 = Student()
+s2 = Student()
+
+
+/////
+
+Notice:
+- We didn't manually call __init__().
+- Python automatically called it when we created s1.
+- Python automatically called it again when we created s2.

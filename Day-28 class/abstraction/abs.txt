@@ -1,0 +1,72 @@
+Abstraction means hiding the internal implementation details 
+and showing only features to the user.
+
+note:
+------
+
+You show the user what an application can do, 
+without showing them all the internal code explaining how it works.
+
+
+ex: 
+==============================================================
+Imagine you are withdrawing money from an ATM.
+
+
+You perform these steps:
+1. Insert your ATM card.
+2. Enter your PIN.
+3. Enter the amount.
+4. Click Withdraw.
+5. Collect your cash.
+
+
+But do you know what happens internally?
+- The ATM verifies your card.
+- The bank checks your PIN.
+- The system checks your account balance.
+- The bank approves or rejects the transaction.
+- The ATM processes the cash withdrawal.
+
+how to come abstraction topic:
+------------------------------------
+You don't need to know all these internal processes to use the ATM.
+
+This is the idea of abstraction.
+
+
+how to implement:
+
+step-1:Import ABC and abstractmethod(We import these from Python's built-in abc module.)
+------
+from abc import ABC, abstractmethod
+
+Step 2: Create an abstract class
+-------
+
+class Payment(ABC):      // this is parent class inside we create abstracted method
+
+    @abstractmethod
+    def pay(self, amount):  // this method nothing implemention.
+        pass
+
+Step 3: Create child classes
+-------
+
+class UPI(Payment):         //child class implement that method which are already defined parent class
+
+    def pay(self, amount):
+        print("Paid", amount, "using UPI")
+
+
+--UPI inherits from Payment and provides its own implementation of pay().
+
+Similarly, CreditCard and Cash implement their own pay() methods.
+
+
+Step 4: Create objects
+=-----
+
+upi = UPI()
+card = CreditCard() // same method object have own implemention.
+cash = Cash()
