@@ -1,0 +1,382 @@
+A Regular Expression (Regex) is a sequence of characters used to search, match, validate, and extract specific patterns from text.
+
+In simple words:
+
+Regex helps us find particular types of information inside a string, such as:
+- Mobile numbers
+- Email addresses
+- Password patterns
+- Dates
+- Names or specific words
+- Numbers inside text
+Python provides the re module to work with regular expressions.
+
+
+
+Basic special characters
+
+\d, \D, \w, \W, \s, \S, .
+
+
+
+Quantifiers
+
+*, +, ?, {n}, {n,m}
+
+
+
+Character classes
+
+[abc], [a-z], [A-Z], [0-9], [^abc]
+
+
+
+Position and boundaries
+
+^, $, \b, \B
+
+
+
+Grouping and alternatives
+
+(), (?:...), |
+
+
+
+Lookahead and lookbehind
+
+(?=...), (?!...), (?<=...), (?<!...)
+
+
+
+Python Regex functions
+
+search(), match(), fullmatch(), findall(), finditer(), sub(), split()
+
+
+
+Real-time validation
+
+Email, mobile number, password, date.
+
+
+
+
+1. What are quantifiers?
+Quantifiers tell Python how many times a character or pattern should appear.
+
+text = "Python12345"
+
+\d → matches one digit.
+
+\d+ → matches one or more digits.
+
+\d* → matches zero or more digits.
+
+Asterisk * – Zero or more
+It matches a character or pattern zero or more times.
+
+import re
+
+text = "ab bb cd c abc bbb bbbb"
+
+result = re.findall(r"ab*", text)
+
+print(result)
+
+--------------------------------------------------------
+NOTE:
+--------------------------------
+a → must appear.
+b* → b can appear zero or more times.
+
+--------------------------------------------------------
+
+2.
+Plus + – One or more
+It matches a character or pattern at least one time.
+
+import re
+
+text = "a aa aaa aaaa"
+
+result = re.findall(r"a+", text)
+
+print(result)
+
+
+a → must appear.
++ → one or more occurrences.
+It does not match an empty string.
+
+----------------------------------------------------------
+3.
+Question mark ? – Zero or one
+It means a character or pattern is optional. It can appear zero times or once.
+
+
+import re
+
+text = "color colour"
+
+result = re.findall(r"colou?r", text)
+
+print(result)
+
+
+['color', 'colour']
+
+------------------
+note:
+
+colo → required.
+u? → u is optional.
+r → required.
+------------------
+
+=================================================================
+5. 
+Curly braces {n} – Exactly n times
+It matches a character or pattern exactly the specified number of times.
+
+
+
+text = "12 123 1234 12345"
+
+result = re.findall(r"\d{3}", text)
+
+print(result)
+
+
+['123', '123', '123']
+
+
+------------------
+note:
+
+Here, \d{3} means exactly three consecutive digits. 
+The matches are taken from left to right, so 1234 and 12345 also contain three-digit matches.
+----------------------------------------------
+
+
+6.
+ Curly braces {n,m} – Minimum to maximum
+It matches a character or pattern at least n times and at most m times.
+
+
+
+text = "1 12 123 1234 12345"
+
+result = re.findall(r"\d{2,4}", text)
+
+print(result)
+
+['12', '123', '1234', '1234']
+
+---------------------------------------------
+note:
+{2,4} → minimum 2 digits.
+Maximum 4 digits.
+12345 produces a four-digit match because the default matching behavior is greedy.
+----------------------------------
+
+##################################################################################
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Lesson 3: Character Classes         --------------------------------------------------------->
+#########################################################################################
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+1. 
+What is a character class?
+A character class is written inside square brackets [ ].
+
+It tells Regex to match any one character from the given group.
+
+
+text = "apple banana orange"
+
+result = re.findall(r"[abc]", text)
+
+print(result)
+
+['a', 'b', 'a', 'a', 'a']
+
+--------------------------------------------
+Note:
+------------------
+[abc] means:
+- Match a, or
+- Match b, or
+- Match c.
+It matches one character at a time.
+-----------------------------------------------
+
+
+example 1:
+--------------------------
+
+[A-Z] – Match uppercase letters
+[A-Z] matches uppercase English letters from A to Z.
+
+text = "Hello PYTHON World"
+
+result = re.findall(r"[A-Z]", text)
+
+print(result)
+
+
+['H', 'P', 'Y', 'T', 'H', 'O', 'N', 'W']
+                |
+                |
+                |
+               \ /
+                ^
+                |
+If you want complete uppercase words, use [A-Z]+.
+
+print(re.findall(r"[A-Z]+", "Hello PYTHON WORLD"))
+
+
+
+example: 2
+---------------
+
+[^abc] – Match everything except specified characters
+
+Inside a character class, ^ at the beginning means NOT.
+
+
+text = "apple banana cat"
+
+result = re.findall(r"[^abc]", text)
+
+print(result)
+
+
+['p', 'p', 'l', 'e', ' ', 'n', 'n', ' ', 't']
+
+Note:
+------
+- [abc] → matches only a, b, or c.
+- [^abc] → matches every character except a, b, and c.
+Notice that spaces are also included because they are not a, b, or c.
+
+================================================================================
+
+##################################################################################
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Lesson 4: Regex Anchors and Boundaries         --------------------------------------------------------->
+#########################################################################################
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+^ – Starts with
+
+$ – Ends with
+
+\b – Word boundary
+
+\B – Not a word boundary
+
+
+
+1.
+ ^ – Starts with
+The ^ symbol checks whether a string starts with a particular character or pattern.
+
+ex:1
+
+text = "Python is easy"
+
+result = re.findall(r"^Python", text)
+
+print(result)
+
+['Python']
+
+^ → beginning of the string.
+Python → required word.
+
+
+ex:2
+
+text = "Hello Python"
+
+print(re.findall(r"^Python", text))
+
+[]
+
+
+note:
+Why? Because the string starts with Hello, not Python.
+
+=======================================================================
+
+2. 
+$ – Ends with
+The $ symbol checks whether a string ends with a particular character or pattern.
+
+text = "Welcome to Python"
+
+result = re.findall(r"Python$", text)
+
+print(result)
+['Python']
+
+note:
+-------
+Python → required word.
+$ → end of the string.
+
+===========================================================================
+
+
+3. 
+\b – Word boundary
+This is very important!
+
+\b matches the position between a word character and a non-word character (or the beginning/end of a string).
+
+It helps find a complete word instead of matching that word inside another word.
+
+
+
+text = "cat category copy cat"
+
+result = re.findall(r"\bcat\b", text)
+
+print(result)
+
+
+['cat', 'cat']
+
+
+Explanation:
+- First cat → complete word, matched.
+- category → cat is part of a larger word, not matched.
+- Last cat → complete word, matched.
+
+
+
+================================================================================
+
+
+4. 
+\B – Not a word boundary
+\B matches a position that is not a word boundary.
+
+text = "cat category copy"
+
+result = re.findall(r"\Bcat", text)
+
+print(result)
+
+
+['cat']
+
+note:
+-----------
+cat at the beginning of the string → starts at a word boundary, so not matched.
+
+cat inside category → starts after e, which is another word character, 
+so it is not a word boundary.
